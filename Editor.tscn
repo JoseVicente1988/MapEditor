@@ -1,0 +1,643 @@
+[gd_scene load_steps=17 format=3 uid="uid://dw5gma8ldkl4l"]
+
+[ext_resource type="Script" path="res://editor.gd" id="1_vf7uv"]
+[ext_resource type="StyleBox" uid="uid://cwbsg3tg3ug6e" path="res://White_Borderess.tres" id="2_qn8ee"]
+[ext_resource type="Texture2D" uid="uid://0sgqgqjxogfy" path="res://Tilemap1.png" id="2_vonkt"]
+[ext_resource type="Script" path="res://camera_2d.gd" id="3_u6q3l"]
+[ext_resource type="Texture2D" uid="uid://cclb2vdsioy6l" path="res://paint_bucket_icon_184801.webp" id="5_vxb8r"]
+[ext_resource type="Texture2D" uid="uid://bghkndyywlorx" path="res://Brush-1-512.webp" id="6_6qo8r"]
+[ext_resource type="Texture2D" uid="uid://beque21j0sb0i" path="res://erarse.png" id="7_b3dus"]
+[ext_resource type="Texture2D" uid="uid://bcydw2roke758" path="res://new.png" id="8_2t2si"]
+[ext_resource type="Texture2D" uid="uid://dr5i8w60n1r8r" path="res://save.png" id="8_d557t"]
+[ext_resource type="Texture2D" uid="uid://bgttr5dwgqb34" path="res://open.png" id="10_3kjy1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kd5i5"]
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="Theme" id="Theme_lqe24"]
+FileDialog/styles/panel = SubResource("StyleBoxFlat_kd5i5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_711n2"]
+texture = ExtResource("2_vonkt")
+texture_region_size = Vector2i(60, 60)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 15)
+1:0/animation_mode = 1
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, 15)
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/right_corner = 0
+1:0/0/terrains_peering_bit/bottom_right_side = 0
+1:0/0/terrains_peering_bit/bottom_corner = 0
+1:0/0/terrains_peering_bit/bottom_left_side = 0
+1:0/0/terrains_peering_bit/left_corner = 0
+1:0/0/terrains_peering_bit/top_left_side = 0
+1:0/0/terrains_peering_bit/top_corner = 0
+1:0/0/terrains_peering_bit/top_right_side = 0
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, 15)
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/right_corner = 0
+3:0/0/terrains_peering_bit/bottom_right_side = 0
+3:0/0/terrains_peering_bit/bottom_corner = 0
+3:0/0/terrains_peering_bit/bottom_left_side = 0
+3:0/0/terrains_peering_bit/left_corner = 0
+3:0/0/terrains_peering_bit/top_left_side = 0
+3:0/0/terrains_peering_bit/top_corner = 0
+3:0/0/terrains_peering_bit/top_right_side = 0
+4:0/0 = 0
+4:0/0/texture_origin = Vector2i(0, 15)
+4:0/0/terrain_set = 0
+4:0/0/terrain = 0
+4:0/0/terrains_peering_bit/right_corner = 0
+4:0/0/terrains_peering_bit/bottom_right_side = 0
+4:0/0/terrains_peering_bit/bottom_corner = 0
+4:0/0/terrains_peering_bit/bottom_left_side = 0
+4:0/0/terrains_peering_bit/left_corner = 0
+4:0/0/terrains_peering_bit/top_left_side = 0
+4:0/0/terrains_peering_bit/top_corner = 0
+4:0/0/terrains_peering_bit/top_right_side = 0
+5:0/animation_mode = 1
+5:0/0 = 0
+5:0/0/texture_origin = Vector2i(0, 15)
+5:0/0/terrain_set = 0
+5:0/0/terrain = 0
+5:0/0/terrains_peering_bit/right_corner = 0
+5:0/0/terrains_peering_bit/bottom_right_side = 0
+5:0/0/terrains_peering_bit/bottom_corner = 0
+5:0/0/terrains_peering_bit/bottom_left_side = 0
+5:0/0/terrains_peering_bit/left_corner = 0
+5:0/0/terrains_peering_bit/top_left_side = 0
+5:0/0/terrains_peering_bit/top_corner = 0
+5:0/0/terrains_peering_bit/top_right_side = 0
+7:0/0 = 0
+7:0/0/texture_origin = Vector2i(0, 15)
+8:0/0 = 0
+8:0/0/texture_origin = Vector2i(0, 15)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, 15)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, 15)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, 15)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, 15)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, 15)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, 15)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, 15)
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, 15)
+7:1/0 = 0
+7:1/0/texture_origin = Vector2i(0, 15)
+7:1/0/y_sort_origin = -6
+5:1/0 = 0
+5:1/0/texture_origin = Vector2i(0, 15)
+4:2/0 = 0
+4:2/0/texture_origin = Vector2i(0, 15)
+4:1/0 = 0
+4:1/0/texture_origin = Vector2i(0, 15)
+4:1/0/terrain_set = 0
+4:1/0/terrain = 1
+4:1/0/terrains_peering_bit/right_corner = 1
+4:1/0/terrains_peering_bit/bottom_right_side = 1
+4:1/0/terrains_peering_bit/bottom_corner = 1
+4:1/0/terrains_peering_bit/bottom_left_side = 1
+4:1/0/terrains_peering_bit/left_corner = 1
+4:1/0/terrains_peering_bit/top_left_side = 1
+4:1/0/terrains_peering_bit/top_corner = 1
+4:1/0/terrains_peering_bit/top_right_side = 1
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, 15)
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/right_corner = 0
+2:0/0/terrains_peering_bit/bottom_right_side = 0
+2:0/0/terrains_peering_bit/bottom_corner = 0
+2:0/0/terrains_peering_bit/bottom_left_side = 0
+2:0/0/terrains_peering_bit/left_corner = 0
+2:0/0/terrains_peering_bit/top_left_side = 0
+2:0/0/terrains_peering_bit/top_corner = 0
+2:0/0/terrains_peering_bit/top_right_side = 0
+5:2/0 = 0
+5:2/0/texture_origin = Vector2i(0, 15)
+5:2/0/terrain_set = 0
+5:2/0/terrain = 0
+5:2/0/terrains_peering_bit/right_corner = 1
+5:2/0/terrains_peering_bit/bottom_right_side = 1
+5:2/0/terrains_peering_bit/bottom_corner = 1
+5:2/0/terrains_peering_bit/bottom_left_side = 0
+5:2/0/terrains_peering_bit/left_corner = 0
+5:2/0/terrains_peering_bit/top_left_side = 0
+5:2/0/terrains_peering_bit/top_corner = 0
+5:2/0/terrains_peering_bit/top_right_side = 0
+
+[sub_resource type="TileSet" id="TileSet_anclq"]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(60, 30)
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(1, 1, 1, 1)
+terrain_set_0/terrain_1/name = "Terrain 1"
+terrain_set_0/terrain_1/color = Color(0.501961, 1, 0.25098, 1)
+sources/0 = SubResource("TileSetAtlasSource_711n2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpprx"]
+bg_color = Color(0.681348, 0.589331, 0.387457, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.347098, 0.328879, 0.143826, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_te25w"]
+bg_color = Color(0.681348, 0.589331, 0.387457, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.347098, 0.328879, 0.143826, 1)
+border_blend = true
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 3.0
+offset_right = -1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vf7uv")
+
+[node name="FileDialog" type="FileDialog" parent="."]
+transparent_bg = true
+title = "Open a File"
+initial_position = 1
+size = Vector2i(350, 300)
+borderless = true
+theme = SubResource("Theme_lqe24")
+ok_button_text = "Open"
+file_mode = 0
+access = 1
+root_subfolder = "Maps"
+
+[node name="TileMap" type="TileMap" parent="."]
+z_index = -1
+position = Vector2(577, 325)
+tile_set = SubResource("TileSet_anclq")
+format = 2
+layer_0/name = "GroundL"
+layer_1/name = "Layer1"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("3_u6q3l")
+camera_speed = 200.0
+edge_margin = 50
+
+[node name="Info" type="Label" parent="Camera2D"]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 1.0
+offset_top = 364.0
+offset_right = 1152.0
+offset_bottom = 387.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Camera2D"]
+visible = false
+clip_contents = true
+layout_direction = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 50.0
+offset_right = 157.0
+offset_bottom = 644.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="ItemList" type="ItemList" parent="Camera2D/HBoxContainer"]
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+max_columns = 2
+
+[node name="GridContainer" type="GridContainer" parent="Camera2D/HBoxContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="Click" type="Button" parent="Camera2D/HBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("2_qn8ee")
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/HBoxContainer/GridContainer/Click"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_vxb8r")
+expand_mode = 1
+
+[node name="Serie" type="Button" parent="Camera2D/HBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("2_qn8ee")
+text = "
+"
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/HBoxContainer/GridContainer/Serie"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_6qo8r")
+expand_mode = 1
+
+[node name="Erase" type="Button" parent="Camera2D/HBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("2_qn8ee")
+text = "
+"
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/HBoxContainer/GridContainer/Erase"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_b3dus")
+expand_mode = 1
+
+[node name="PanelCreador" type="Panel" parent="Camera2D"]
+layout_direction = 1
+offset_left = 449.0
+offset_top = 282.0
+offset_right = 706.0
+offset_bottom = 363.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_gpprx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/PanelCreador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -31.0
+offset_right = -35.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Camera2D/PanelCreador/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.933333, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0, 0.392157)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 25
+text = "Editor de mapas"
+horizontal_alignment = 1
+
+[node name="Create" type="Button" parent="Camera2D/PanelCreador/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.585062, 0.585062, 0.585062, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/focus = ExtResource("2_qn8ee")
+theme_override_styles/disabled_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/disabled = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed = ExtResource("2_qn8ee")
+theme_override_styles/hover_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover = ExtResource("2_qn8ee")
+theme_override_styles/pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/pressed = ExtResource("2_qn8ee")
+theme_override_styles/normal_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/normal = ExtResource("2_qn8ee")
+text = "Crear nuevo mapa"
+
+[node name="open" type="Button" parent="Camera2D/PanelCreador/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.585062, 0.585062, 0.585062, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/focus = ExtResource("2_qn8ee")
+theme_override_styles/disabled_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/disabled = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed = ExtResource("2_qn8ee")
+theme_override_styles/hover_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover = ExtResource("2_qn8ee")
+theme_override_styles/pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/pressed = ExtResource("2_qn8ee")
+theme_override_styles/normal_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/normal = ExtResource("2_qn8ee")
+text = "Abrir mapa"
+
+[node name="Creator" type="Panel" parent="Camera2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 460.0
+offset_top = 225.0
+offset_right = 696.0
+offset_bottom = 404.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_te25w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/Creator"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 8.0
+offset_right = -33.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Camera2D/Creator/VBoxContainer"]
+layout_mode = 2
+text = "Crear nuevo mapa"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="Camera2D/Creator/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Nombre del mapa"
+alignment = 1
+
+[node name="SelectorOfMaps" type="ItemList" parent="Camera2D/Creator/VBoxContainer"]
+layout_mode = 2
+auto_height = true
+item_count = 1
+
+[node name="OptionButton" type="OptionButton" parent="Camera2D/Creator/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+selected = 3
+item_count = 5
+popup/item_0/text = "8*8"
+popup/item_1/text = "16*16"
+popup/item_1/id = 1
+popup/item_2/text = "32*32"
+popup/item_2/id = 2
+popup/item_3/text = "64*64"
+popup/item_3/id = 3
+popup/item_4/text = "96*96"
+popup/item_4/id = 4
+
+[node name="Create" type="Button" parent="Camera2D/Creator/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.585062, 0.585062, 0.585062, 1)
+theme_override_constants/outline_size = 3
+theme_override_styles/focus = ExtResource("2_qn8ee")
+theme_override_styles/disabled_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/disabled = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed = ExtResource("2_qn8ee")
+theme_override_styles/hover_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover = ExtResource("2_qn8ee")
+theme_override_styles/pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/pressed = ExtResource("2_qn8ee")
+theme_override_styles/normal_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/normal = ExtResource("2_qn8ee")
+text = "Aceptar"
+
+[node name="open" type="Button" parent="Camera2D/Creator/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.585062, 0.585062, 0.585062, 1)
+theme_override_constants/outline_size = 3
+theme_override_styles/focus = ExtResource("2_qn8ee")
+theme_override_styles/disabled_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/disabled = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover_pressed = ExtResource("2_qn8ee")
+theme_override_styles/hover_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/hover = ExtResource("2_qn8ee")
+theme_override_styles/pressed_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/pressed = ExtResource("2_qn8ee")
+theme_override_styles/normal_mirrored = ExtResource("2_qn8ee")
+theme_override_styles/normal = ExtResource("2_qn8ee")
+text = "Atras"
+
+[node name="ToolBar" type="Panel" parent="Camera2D"]
+visible = false
+offset_left = 9.0
+offset_top = 5.0
+offset_right = 911.0
+offset_bottom = 45.0
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Camera2D/ToolBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="newproject" type="Button" parent="Camera2D/ToolBar/VBoxContainer"]
+layout_mode = 2
+tooltip_text = "Nuevo proyecto  (Ctrl + N)
+"
+text = "          "
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/ToolBar/VBoxContainer/newproject"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.5
+offset_top = -17.0
+offset_right = 15.5
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Guardar partida (Ctrl + S)"
+texture = ExtResource("8_2t2si")
+expand_mode = 1
+
+[node name="Save" type="Button" parent="Camera2D/ToolBar/VBoxContainer"]
+layout_mode = 2
+tooltip_text = "Guardar partida (Ctrl + S)
+"
+text = "          "
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/ToolBar/VBoxContainer/Save"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.5
+offset_top = -17.0
+offset_right = 15.5
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Guardar partida (Ctrl + S)"
+texture = ExtResource("8_d557t")
+expand_mode = 1
+
+[node name="Save2" type="Button" parent="Camera2D/ToolBar/VBoxContainer"]
+layout_mode = 2
+tooltip_text = "Abrir mapa (Ctrl + O)
+"
+text = "          "
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/ToolBar/VBoxContainer/Save2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.5
+offset_top = -15.0
+offset_right = 15.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_3kjy1")
+expand_mode = 1
+
+[node name="VSeparator" type="VSeparator" parent="Camera2D/ToolBar/VBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1011.0
+offset_top = 4.0
+offset_right = 1147.0
+offset_bottom = 152.0
+grow_horizontal = 0
+
+[node name="EventEditorPanel" type="Panel" parent="Camera2D"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 488.0
+offset_right = 1149.0
+offset_bottom = 647.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineEdit" type="LineEdit" parent="Camera2D/EventEditorPanel"]
+layout_mode = 0
+offset_top = 39.0
+offset_right = 1146.0
+offset_bottom = 646.0
+
+[node name="ButtonGuardar" type="Button" parent="Camera2D/EventEditorPanel"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = -1.0
+offset_right = 71.0
+offset_bottom = 38.0
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/EventEditorPanel/ButtonGuardar"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_d557t")
+
+[node name="ButtonCancelar" type="Button" parent="Camera2D/EventEditorPanel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = -1.0
+offset_right = 138.0
+offset_bottom = 38.0
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/EventEditorPanel/ButtonCancelar"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_d557t")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="."]
+
+[node name="EventContextMenu" type="PopupMenu" parent="."]
+
+[connection signal="canceled" from="FileDialog" to="." method="CanceledOpen"]
+[connection signal="file_selected" from="FileDialog" to="." method="Selected_to_load"]
+[connection signal="mouse_entered" from="Camera2D/HBoxContainer" to="." method="ToolbarEnter"]
+[connection signal="mouse_exited" from="Camera2D/HBoxContainer" to="." method="ToolBarExit"]
+[connection signal="item_selected" from="Camera2D/HBoxContainer/ItemList" to="." method="selecteditem"]
+[connection signal="mouse_entered" from="Camera2D/HBoxContainer/ItemList" to="." method="ToolbarEnter"]
+[connection signal="mouse_exited" from="Camera2D/HBoxContainer/ItemList" to="." method="ToolBarExit"]
+[connection signal="pressed" from="Camera2D/PanelCreador/VBoxContainer/Create" to="." method="CreateNewMap"]
+[connection signal="pressed" from="Camera2D/PanelCreador/VBoxContainer/open" to="." method="Abrirmenu"]
+[connection signal="item_selected" from="Camera2D/Creator/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="Camera2D/Creator/VBoxContainer/Create" to="." method="GenerateNew"]
+[connection signal="pressed" from="Camera2D/Creator/VBoxContainer/open" to="." method="Back"]
+[connection signal="mouse_entered" from="Camera2D/ToolBar" to="." method="ToolbarEnter"]
+[connection signal="mouse_exited" from="Camera2D/ToolBar" to="." method="ToolBarExit"]
+[connection signal="pressed" from="Camera2D/ToolBar/VBoxContainer/newproject" to="." method="nuevoproyecto"]
+[connection signal="pressed" from="Camera2D/ToolBar/VBoxContainer/Save2" to="." method="open"]
